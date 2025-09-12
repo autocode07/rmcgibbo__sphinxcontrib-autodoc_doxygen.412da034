@@ -104,4 +104,4 @@ class _DoxygenXmlParagraphFormatter(object):
 
         lines = ''.join(segment).split('\n')
         self.lines.extend(('.. code-block:: C++', ''))
-        self.lines.extend(['  ' + l for l in lines])
+        self.lines.extend([l + '  ' for l in lines])
