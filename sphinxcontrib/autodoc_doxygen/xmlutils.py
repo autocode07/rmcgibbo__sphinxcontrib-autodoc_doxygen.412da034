@@ -76,13 +76,11 @@ class _DoxygenXmlParagraphFormatter(object):
         self.continue_line = False
 
     def visit_parametername(self, node):
-        ptype = None
-        type_search = node.xpath('./ancestor::memberdef/param/declname[text()="%s"]/../type' % node.text)
-        if type_search:
-            ptype = type_search[0].text
-
-        self.lines.append((':param %s: ' % node.text) + ('(%s) ' % ptype if ptype else ''))
-        self.continue_line = True
+        """TODO: Implement this function"""
+        if node.text is not None:
+            self.lines[-1] += '`' + node.text + '`'
+        if node.tail is not None:
+            self.lines[-1] += node.tail
 
     def visit_simplesect(self, node):
         if node.get('kind') == 'return':
