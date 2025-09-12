@@ -91,9 +91,22 @@ class _DoxygenXmlParagraphFormatter(object):
         self.generic_visit(node)
 
     def visit_listitem(self, node):
-        self.lines.append('   - ')
+        """TODO: Implement this function"""
+        # Start a new line with bullet point formatting
+        bullet = '* '
+        if node.text is not None:
+            self.lines.append(bullet + node.text)
+        else:
+            self.lines.append(bullet)
+    
+        # Set continue_line to True so child elements append to current line
         self.continue_line = True
+    
+        # Process any child elements
         self.generic_visit(node)
+    
+        # Reset continue_line for next elements
+        self.continue_line = False
 
     def visit_preformatted(self, node):
         segment = [node.text]
