@@ -96,12 +96,25 @@ class _DoxygenXmlParagraphFormatter(object):
         self.generic_visit(node)
 
     def visit_preformatted(self, node):
-        segment = [node.text]
-        for n in node.getchildren():
-            segment.append(n.text)
-            if n.tail is not None:
-                segment.append(n.tail)
-
-        lines = ''.join(segment).split('\n')
-        self.lines.extend(('.. code-block:: C++', ''))
-        self.lines.extend(['  ' + l for l in lines])
+        """TODO: Implement this function"""
+        # Start a code block with proper rst formatting
+        self.lines.append('')
+        self.lines.append('::')
+        self.lines.append('')
+    
+        # Add the preformatted text with indentation
+        if node.text is not None:
+            for line in node.text.splitlines():
+                self.lines.append('    ' + line)
+    
+        # Process child nodes
+        self.generic_visit(node)
+    
+        # Add trailing text if present
+        if node.tail is not None:
+            for line in node.tail.splitlines():
+                self.lines.append('    ' + line)
+    
+        # End the code block with a blank line
+        self.lines.append('')
+        self.continue_line = False
