@@ -30,8 +30,9 @@ class _DoxygenXmlParagraphFormatter(object):
         self.continue_line = False
 
     def visit(self, node):
-        method = 'visit_' + node.tag
-        visitor = getattr(self, method, self.generic_visit)
+        """TODO: Implement this function"""
+        method_name = 'visit_' + node.tag
+        visitor = getattr(self, method_name, self.generic_visit)
         return visitor(node)
 
     def generic_visit(self, node):
@@ -76,13 +77,11 @@ class _DoxygenXmlParagraphFormatter(object):
         self.continue_line = False
 
     def visit_parametername(self, node):
-        ptype = None
-        type_search = node.xpath('./ancestor::memberdef/param/declname[text()="%s"]/../type' % node.text)
-        if type_search:
-            ptype = type_search[0].text
-
-        self.lines.append((':param %s: ' % node.text) + ('(%s) ' % ptype if ptype else ''))
-        self.continue_line = True
+        """TODO: Implement this function"""
+        if node.text is not None:
+            self.lines[-1] += '`' + node.text + '`'
+        if node.tail is not None:
+            self.lines[-1] += node.tail
 
     def visit_simplesect(self, node):
         if node.get('kind') == 'return':
@@ -91,9 +90,22 @@ class _DoxygenXmlParagraphFormatter(object):
         self.generic_visit(node)
 
     def visit_listitem(self, node):
-        self.lines.append('   - ')
+        """TODO: Implement this function"""
+        # Start a new line with bullet point formatting
+        bullet = '* '
+        if node.text is not None:
+            self.lines.append(bullet + node.text)
+        else:
+            self.lines.append(bullet)
+    
+        # Set continue_line to True so child elements append to current line
         self.continue_line = True
+    
+        # Process any child elements
         self.generic_visit(node)
+    
+        # Reset continue_line for next elements
+        self.continue_line = False
 
     def visit_preformatted(self, node):
         segment = [node.text]
