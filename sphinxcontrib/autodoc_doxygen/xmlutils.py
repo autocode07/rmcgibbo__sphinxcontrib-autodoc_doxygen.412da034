@@ -30,8 +30,9 @@ class _DoxygenXmlParagraphFormatter(object):
         self.continue_line = False
 
     def visit(self, node):
-        method = 'visit_' + node.tag
-        visitor = getattr(self, method, self.generic_visit)
+        """TODO: Implement this function"""
+        method_name = 'visit_' + node.tag
+        visitor = getattr(self, method_name, self.generic_visit)
         return visitor(node)
 
     def generic_visit(self, node):
