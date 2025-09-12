@@ -105,3 +105,15 @@ class _DoxygenXmlParagraphFormatter(object):
         lines = ''.join(segment).split('\n')
         self.lines.extend(('.. code-block:: C++', ''))
         self.lines.extend(['  ' + l for l in lines])
+
+    def visit_computeroutput(self, node):
+        self.lines[-1] += '``' + node.text + '``'
+        if node.tail is not None:
+            self.lines[-1] += node.tail
+
+    def visit_xrefsect(self, node):
+        if node.find('xreftitle').text == 'Deprecated':
+            sublines = type(self)().generic_visit(node).lines
+            self.lines.extend(['.. note::'] + ['   ' + s for s in sublines])
+        else:
+            raise ValueError(node)
