@@ -85,9 +85,32 @@ class _DoxygenXmlParagraphFormatter(object):
         self.continue_line = True
 
     def visit_simplesect(self, node):
-        if node.get('kind') == 'return':
-            self.lines.append(':returns: ')
-            self.continue_line = True
+        """TODO: Implement this function"""
+        kind = node.get('kind', '')
+    
+        # Add section header based on the kind
+        if kind == 'return':
+            self.lines.append('**Returns:**')
+        elif kind == 'see':
+            self.lines.append('**See also:**')
+        elif kind == 'note':
+            self.lines.append('**Note:**')
+        elif kind == 'warning':
+            self.lines.append('**Warning:**')
+        elif kind == 'since':
+            self.lines.append('**Since:**')
+        elif kind == 'author':
+            self.lines.append('**Author:**')
+        elif kind == 'version':
+            self.lines.append('**Version:**')
+        elif kind == 'date':
+            self.lines.append('**Date:**')
+        elif kind:
+            # Capitalize first letter for other kinds
+            self.lines.append('**%s:**' % kind.capitalize())
+    
+        self.lines.append('')
+        self.continue_line = False
         self.generic_visit(node)
 
     def visit_listitem(self, node):
