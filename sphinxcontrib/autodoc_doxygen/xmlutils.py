@@ -18,7 +18,7 @@ def format_xml_paragraph(xmlnode):
     return [l.rstrip() for l in _DoxygenXmlParagraphFormatter().generic_visit(xmlnode).lines]
 
 
-class _DoxygenXmlParagraphFormatter(object):
+class _DoxygenXmlParagraphFormatter():
     # This class follows the model of the stdlib's ast.NodeVisitor for tree traversal
     # where you dispatch on the element type to a different method for each node
     # during the traverse.
