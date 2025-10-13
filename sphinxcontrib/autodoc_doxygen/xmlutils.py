@@ -84,12 +84,6 @@ class _DoxygenXmlParagraphFormatter(object):
         self.lines.append((':param %s: ' % node.text) + ('(%s) ' % ptype if ptype else ''))
         self.continue_line = True
 
-    def visit_simplesect(self, node):
-        if node.get('kind') == 'return':
-            self.lines.append(':returns: ')
-            self.continue_line = True
-        self.generic_visit(node)
-
     def visit_listitem(self, node):
         self.lines.append('   - ')
         self.continue_line = True
