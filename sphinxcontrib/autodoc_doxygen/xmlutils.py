@@ -101,7 +101,5 @@ class _DoxygenXmlParagraphFormatter(object):
             segment.append(n.text)
             if n.tail is not None:
                 segment.append(n.tail)
-
-        lines = ''.join(segment).split('\n')
         self.lines.extend(('.. code-block:: C++', ''))
         self.lines.extend(['  ' + l for l in lines])
